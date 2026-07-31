@@ -10,9 +10,10 @@ The structure was designed to:
 - **Create and visualize** dataset splits (train/val/test).  
 - **Train** models (baseline and mixdataset) per sequence.  
 - **Perform cross-dataset inference/evaluation** (train on A → test on B and vice versa) per sequence.  
+- **Fine-tune** the cross-dataset model on increasing fractions of the target dataset (domain adaptation) for the T2f/FLAIR sequence.  
 - **Consolidate results** (global metrics and tumor-size quartile analysis) and display visual examples per sequence.
 
-> In summary, the repository guides the complete workflow: data preparation → training → inference → analysis and final results table.
+> In summary, the repository guides the complete workflow: data preparation → training → inference → fine-tuning → analysis and final results table.
 
 ---
 
@@ -54,17 +55,20 @@ SEQ_KEYS_2020 = ["t1","t1ce","t2","flair","seg"]
 │  ├─ baseline2024_*.ipynb                  # 4 notebooks
 │  ├─ crossdataset_20_24_*.ipynb            # 4 notebooks
 │  ├─ crossdataset_24_20_*.ipynb            # 4 notebooks
+│  ├─ finetuning_20_24_T2f_FLAIR_10_fracoes.ipynb  # 10-fraction fine-tuning
+│  ├─ finetuning_24_20_T2f_FLAIR_10_fracoes.ipynb  # 10-fraction fine-tuning
 │  ├─ mixdataset_full_2020_2024_*.ipynb     # 4 notebooks 
 │  ├─ mixdataset2020_*.ipynb                # 4 notebooks 
 │  ├─ mixdataset2024_*.ipynb                # 4 notebooks 
 │  └─ modelos_treinados/                    # saved weights (.pt) per experiment
 ```
 
-**Summary of the split/visualization notebook and the 28 experiment notebooks:**
+**Summary of the split/visualization notebook and the 30 experiment notebooks:**
 - **Split / visualization** — 1 notebook (handles all sequences and experiments).  
 - **Baseline** — 8 notebooks (4 sequences: train/test on 2020; 4 sequences: train/test on 2024).  
 - **Cross-dataset** — 8 notebooks (4 sequences: train on 2020 → test on 2024; 4 sequences: train on 2024 → test on 2020).  
-- **Mixdataset** — 12 notebooks (4 sequences: mixed training on 2020 + 2024; testing on 2020 + 2024 (Full) and separately on 2020 and 2024).
+- **Mixdataset** — 12 notebooks (4 sequences: mixed training on 2020 + 2024; testing on 2020 + 2024 (Full) and separately on 2020 and 2024).  
+- **Fine-tuning** — 2 notebooks (T2f/FLAIR only: 2020→2024 and 2024→2020, each fine-tuned over 10 data fractions).
 
 All experiments have self-explanatory names indicating scenario and sequence, following the structure: scenario - dataset - sequence.  
 Trained weights are stored in `experimentos/modelos_treinados/`.
@@ -153,7 +157,35 @@ MASK = "mask"
 
 ---
 
-## 4.4) Key Variables (Paths and Sequence)
+### 4.4) **Fine-tuning** Notebooks
+**Scenario:** Domain adaptation for the **T2f/FLAIR** sequence, in both directions (2020→2024 and 2024→2020).
+
+**Files:** `finetuning_20_24_T2f_FLAIR_10_fracoes.ipynb`, `finetuning_24_20_T2f_FLAIR_10_fracoes.ipynb`.
+
+**Typical parameters (2020→2024 direction):**
+```python
+CROSS_2020_2024       = r"D:\all_slices_dataset\crossdataset_2020_2024"
+FINETUNING_2024_TRAIN = r"D:\all_slices_dataset\finetuningdataset2024\train"
+FINETUNING_2024_VAL   = r"D:\all_slices_dataset\finetuningdataset2024\val"
+SEQ  = "t2f"
+MASK = "seg"
+FT_PCTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]      # 10 data fractions (10%–100%)
+```
+
+**Steps:**
+- **Loading** the cross-dataset test split and the target fine-tuning split (train/val).  
+- **CUDA**: GPU connection/verification.  
+- **Summary** of split sizes and shapes (images and masks).  
+- **Plots** of image + mask + overlay.  
+- **Model**: definition of **Res-UNet** and loading of the cross-dataset baseline weights.  
+- **Fine-tuning loop** over increasing data fractions (`FT_PCTS`), saving one checkpoint per fraction.  
+- **Visual examples** (2 best, 4 random, 2 worst).  
+- **Tumor size quartile analysis** (metrics per quartile).  
+- **Full test evaluation** per fraction with computation of relevant metrics (Dice, IoU).
+
+---
+
+## 4.5) Key Variables (Paths and Sequence)
 
 - **`VAR_CENARIO`**: `BASELINE_2020`, `BASELINE_2024`, `CROSS_2024_2020`, `CROSS_2020_2024`, `MIXDATASET_FULL`, `MIXDATASET_2020`, `MIXDATASET_2024`  
 - **`SEQ`**: `"t1n"-"t1" | "t1c"-"t1ce" | "t2w"-"t2" | "t2f"-"flair"`  
@@ -172,6 +204,10 @@ MASK = "mask"
 | Mix_full        | 2020+2024| 2020+2024| T1n, T1c, T2w, T2f | 4            |
 | Mix_2020        | 2020+2024| 2020     | T1n, T1c, T2w, T2f | 4            |
 | Mix_2024        | 2020+2024| 2024     | T1n, T1c, T2w, T2f | 4            |
+| Finetune_20→24  | 2020 base + 2024 fractions | 2024 | T2f         | 1            |
+| Finetune_24→20  | 2024 base + 2020 fractions | 2020 | T2f         | 1            |
+
+> The Fine-tuning rows cover the **T2f/FLAIR** sequence only; each direction is fine-tuned over 10 data fractions (10%–100%).
 
 ---
 
@@ -179,6 +215,8 @@ MASK = "mask"
 Weights (checkpoints) are saved in `experimentos/modelos_treinados/`, following the naming convention used in the notebooks, prefixed with `best`.
 
 Example: `best_BASELINE2020_T1c_T1ce.pt`
+
+Fine-tuning checkpoints additionally carry the data-fraction percentage as a suffix, e.g. `best_FINETUNING20_24_FLAIR_T2F_100.pt` (model fine-tuned with 100% of the target training data).
 
 ---
 
@@ -203,3 +241,4 @@ The file `Poster.pdf` summarizes the main points of the project in a concise and
 - Run `Dataset_viz_allslices_dataset_creation.ipynb` to create splits and metadata.  
 - Run the training notebooks to generate weights and test the respective scenarios.  
 - Run the inference notebooks that use the trained weights to evaluate the scenarios.  
+- Run the fine-tuning notebooks (T2f/FLAIR) to adapt the cross-dataset model on fractions of the target dataset.  
