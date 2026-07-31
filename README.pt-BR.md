@@ -11,9 +11,10 @@ A estrutura foi pensada para:
 - **Criar e visualizar** os splits dos datasets (train/val/test).  
 - **Treinar** modelos (baseline e mixdataset) por sequência.  
 - **Inferir/avaliar cross-dataset** (treina em A → testa em B e vice-versa) por sequência.  
+- **Fine-tuning (ajuste fino)** do modelo cross-dataset em frações crescentes do dataset alvo (adaptação de domínio) para a sequência T2f/FLAIR.  
 - **Consolidar resultados** (métricas globais e por quartil de tamanho do tumor) e mostrar exemplos visuais por sequência.
 
-> Em resumo, o repositório guia o fluxo completo: preparação de dados → treinamento → inferência → análise e tabela final de resultados.
+> Em resumo, o repositório guia o fluxo completo: preparação de dados → treinamento → inferência → fine-tuning → análise e tabela final de resultados.
 
 ---
 
@@ -51,17 +52,20 @@ SEQ_KEYS_2020 = ["t1","t1ce","t2","flair","seg"]
 │  ├─ baseline2024_*.ipynb                  # 4 notebooks
 │  ├─ crossdataset_20_24_*.ipynb            # 4 notebooks
 │  ├─ crossdataset_24_20_*.ipynb            # 4 notebooks
+│  ├─ finetuning_20_24_T2f_FLAIR_10_fracoes.ipynb  # fine-tuning em 10 frações
+│  ├─ finetuning_24_20_T2f_FLAIR_10_fracoes.ipynb  # fine-tuning em 10 frações
 │  ├─ mixdataset_full_2020_2024_*.ipynb     # 4 notebooks 
 │  ├─ mixdataset2020_*.ipynb                # 4 notebooks 
 │  ├─ mixdataset2024_*.ipynb                # 4 notebooks 
 │  └─ modelos_treinados/                    # pesos (.pt) salvos por experimento
 
 ```
-**Resumo do notebook de separação / visualizaçãodos e dos 28 notebooks de experimentos:**
+**Resumo do notebook de separação / visualização e dos 30 notebooks de experimentos:**
 - **Separação / viz** — 1 notebook (Separa todas as sequencias e todos os experimentos).  
 - **Baseline** — 8 notebooks (4 seq. Treino e teste no 2020; 4 seq. Treino e teste no 2024).  
 - **Crossdataset** — 8 notebooks (4 seq. Treino no 2020 e teste no 2024; 4 seq. Treino no 2024 e teste no 2020).  
-- **Mixdataset** — 12 notebooks  (4 seq. Treino misto no 2020 + 2024 e testes no 2020 + 2024 (Full) e separados no 2020 e 2024.
+- **Mixdataset** — 12 notebooks  (4 seq. Treino misto no 2020 + 2024 e testes no 2020 + 2024 (Full) e separados no 2020 e 2024.  
+- **Fine-tuning** — 2 notebooks (apenas T2f/FLAIR: 2020→2024 e 2024→2020, cada um ajustado em 10 frações de dados).
 
 Todos os experimentos tem nomes autoexplicativos indicando cenário e sequência com a estrutura: cenário - dataset - sequencia.  
 Os pesos treinados ficam em `experimentos/modelos_treinados/`.
@@ -141,7 +145,34 @@ MASK = "mascara"
 - **Avaliação completa** do teste cáuculo das métricas relevantes.
 
 ---
-## 4.4) Variáveis-chave (paths e sequência)
+### 4.4) Notebooks de **fine-tuning**
+**Cenário:** Adaptação de domínio para a sequência **T2f/FLAIR**, nos dois sentidos (2020→2024 e 2024→2020).
+
+**Arquivos:** `finetuning_20_24_T2f_FLAIR_10_fracoes.ipynb`, `finetuning_24_20_T2f_FLAIR_10_fracoes.ipynb`.
+
+**Parâmetros típicos (sentido 2020→2024):**
+```python
+CROSS_2020_2024       = r"D:\all_slices_dataset\crossdataset_2020_2024"
+FINETUNING_2024_TRAIN = r"D:\all_slices_dataset\finetuningdataset2024\train"
+FINETUNING_2024_VAL   = r"D:\all_slices_dataset\finetuningdataset2024\val"
+SEQ  = "t2f"
+MASK = "seg"
+FT_PCTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]      # 10 frações de dados (10%–100%)
+```
+
+**Etapas:**
+- **Carregamento** do split de teste cross-dataset e do split de fine-tuning do dataset alvo (treino/val).  
+- **CUDA**: conexão/verificação de GPU.  
+- **Resumo** dos tamanhos dos splits e shapes (imagens e máscaras).  
+- **Plots** de imagem + máscara + overlay.  
+- **Modelo**: definição da **Res-UNet** e carregamento dos pesos baseline cross-dataset.  
+- **Loop de fine-tuning** sobre frações crescentes de dados (`FT_PCTS`), salvando um checkpoint por fração.  
+- **Exemplos visuais** (2 melhores, 4 aleatórios, 2 piores).  
+- **Análise por quartil** do tamanho do tumor (métricas por quartil).  
+- **Avaliação completa** do teste por fração com cálculo das métricas relevantes (Dice, IoU).
+
+---
+## 4.5) Variáveis-chave (paths e sequência)
 Nos notebooks, as variaveis mudam conforme o experimento. As variáveis padrão são:
 - **`VAR_CENARIO`**: `BASELINE_2020`, `BASELINE_2024`, `CROSS_2024_2020`, `CROSS_2020_2024`, `MIXDATASET_FULL`, `MIXDATASET_2020`, `MIXDATASET_2024` 
 - **`SEQ`**: `"t1n"-"t1" | "t1c"-"t1ce" | "t2w"-"t2" | "t2f-"flair"`  
@@ -159,6 +190,10 @@ Nos notebooks, as variaveis mudam conforme o experimento. As variáveis padrão 
 | Mix_full       | 2020+2024 | 2020+2024| T1n, T1c, T2w, T2f              | 4            |
 | Mix_2020       | 2020+2024 | 2020     | T1n, T1c, T2w, T2f              | 4            |
 | Mix_2024       | 2020+2024 | 2024     | T1n, T1c, T2w, T2f              | 4            |
+| Finetune_20→24 | 2020 base + frações 2024 | 2024 | T2f               | 1            |
+| Finetune_24→20 | 2024 base + frações 2020 | 2020 | T2f               | 1            |
+
+> As linhas de fine-tuning cobrem apenas a sequência **T2f/FLAIR**; cada sentido é ajustado em 10 frações de dados (10%–100%).
 
 ---
 ## 6) Modelos treinados
@@ -166,9 +201,11 @@ Os pesos (checkpoints) são salvos em `experimentos/modelos_treinados/`, seguind
 
 Exemplo: `best_BASELINE2020_T1c_T1ce.pt`
 
+Os checkpoints de fine-tuning ainda trazem a porcentagem da fração de dados como sufixo, ex.: `best_FINETUNING20_24_FLAIR_T2F_100.pt` (modelo ajustado com 100% dos dados de treino do dataset alvo).
+
 ---
 ## 7) Tabela de resultados e imagem ilustrativa dos splits
-O arquivo `resultado.xlsx` contém uma síntese de todos os resultados das métricas globais coletados nos experimentos.
+O arquivo `resultados.xlsx` contém uma síntese de todos os resultados das métricas globais coletados nos experimentos.
 
 O arquivo `splits.pdf` apresenta uma ilustração explicativa dos cenários testados no projeto.
 
@@ -186,3 +223,4 @@ O arquivo `Poster.pdf` apresenta os principais pontos do projeto de maneira resu
 -  Executar `Dataset_viz_allslices_dataset_creation.ipynb` para criar splits/metadata.  
 -  Rodar os notebooks de treino para gerar os pesos e ja testar os cenarios respectivos.  
 -  Rodar os notebooks de inferencia que usam os pesos dos notebooks de treino para testar os cenarios.
+-  Rodar os notebooks de fine-tuning (T2f/FLAIR) para adaptar o modelo cross-dataset em frações do dataset alvo.
