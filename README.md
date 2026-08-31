@@ -3,6 +3,10 @@
 🇺🇸 English | 🇧🇷 [Leia em Português](README.pt-BR.md)
 
 ---
+This repository contains the dataset information and experiments associated with our SIBGRAPI 2026 paper:
+
+- **On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation**
+
 ## 1) Project Overview
 This repository organizes all the code and artifacts used to evaluate the impact of different MRI sequences (T1n, T1c, T2w, T2f/FLAIR) in cross-dataset scenarios between BraTS 2020 and BraTS 2024.  
 
@@ -241,4 +245,29 @@ The file `Poster.pdf` summarizes the main points of the project in a concise and
 - Run `Dataset_viz_allslices_dataset_creation.ipynb` to create splits and metadata.  
 - Run the training notebooks to generate weights and test the respective scenarios.  
 - Run the inference notebooks that use the trained weights to evaluate the scenarios.  
-- Run the fine-tuning notebooks (T2f/FLAIR) to adapt the cross-dataset model on fractions of the target dataset.  
+- Run the fine-tuning notebooks (T2f/FLAIR) to adapt the cross-dataset model on fractions of the target dataset.
+
+---
+## 10) Citation
+
+If you use our code or find our work useful in your research, please cite our paper:
+
+- H. Z. Grande, J. G. Pitol, L. B. Schuck, R. V. Serenato, R. Laroca, A. G. Hochuli, "On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation," in Conference on Graphics, Patterns and Images (SIBGRAPI), pp. 1-6, 2026.
+
+```bibtex
+@article{grande2026role,
+  title = {On the Role of {MRI} Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation},
+  author = {Henrique Zan Grande and João G. Pitol and Lucas B. Schuck and Rafael V. Serenato and Rayson Laroca and Andre Gustavo Hochuli},
+  year = {2026},
+  journal = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
+  volume = {},
+  number = {},
+  pages = {1-6},
+  doi = {},
+  issn = {},
+}
+```
+---
+## 11) Contact
+
+Please contact Henrique Zan Grande (henrique.zgrande@ppgia.pucpr.br) with questions or comments.
