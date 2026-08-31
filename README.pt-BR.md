@@ -4,6 +4,11 @@
 
 ---
 
+Este repositório contém as informações sobre os datasets e os experimentos associados ao nosso artigo do SIBGRAPI 2026:
+
+- **On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation**
+
+
 ## 1) Visão geral do trabalho
 Este repositório organiza todos os códigos e artefatos usados para avaliar o impacto das diferentes sequências de RM (T1n, T1c, T2w, T2f/FLAIR) em cenários cross-dataset entre BraTS 2020 e BraTS 2024.  
 
@@ -224,3 +229,28 @@ O arquivo `Poster.pdf` apresenta os principais pontos do projeto de maneira resu
 -  Rodar os notebooks de treino para gerar os pesos e ja testar os cenarios respectivos.  
 -  Rodar os notebooks de inferencia que usam os pesos dos notebooks de treino para testar os cenarios.
 -  Rodar os notebooks de fine-tuning (T2f/FLAIR) para adaptar o modelo cross-dataset em frações do dataset alvo.
+
+---
+## 10) Citação
+
+Se você utilizar nosso código ou considerar nosso trabalho útil em sua pesquisa, por favor cite nosso artigo:
+
+H. Z. Grande, J. G. Pitol, L. B. Schuck, R. V. Serenato, R. Laroca, A. G. Hochuli, "On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation," in Conference on Graphics, Patterns and Images (SIBGRAPI), pp. 1-6, 2026.
+
+```bibtex
+@article{grande2026role,
+  title = {On the Role of {MRI} Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation},
+  author = {Henrique Zan Grande and João G. Pitol and Lucas B. Schuck and Rafael V. Serenato and Rayson Laroca and Andre Gustavo Hochuli},
+  year = {2026},
+  journal = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
+  volume = {},
+  number = {},
+  pages = {1-6},
+  doi = {},
+  issn = {},
+}
+```
+---
+## 11) Contato
+
+Por favor, entre em contato com Henrique Zan Grande (henrique.zgrande@ppgia.pucpr.br) para dúvidas ou comentários.
