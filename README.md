@@ -3,9 +3,11 @@
 🇺🇸 English | 🇧🇷 [Leia em Português](README.pt-BR.md)
 
 ---
-This repository contains the dataset information and experiments associated with our SIBGRAPI 2026 paper:
+This repository contains the dataset information and experiments associated with our [SIBGRAPI 2026](https://sibgrapi.sbc.org.br/2026/) paper:
 
 - **On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation**
+
+Paper available on both [IEEE Xplore](https://ieeexplore.ieee.org/document/11799158) and [arXiv](https://arxiv.org/abs/2608.29944)
 
 ## 1) Project Overview
 This repository organizes all the code and artifacts used to evaluate the impact of different MRI sequences (T1n, T1c, T2w, T2f/FLAIR) in cross-dataset scenarios between BraTS 2020 and BraTS 2024.  
@@ -255,15 +257,15 @@ If you use our code or find our work useful in your research, please cite our pa
 - H. Z. Grande, J. G. Pitol, L. B. Schuck, R. V. Serenato, R. Laroca, A. G. Hochuli, "On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation," in Conference on Graphics, Patterns and Images (SIBGRAPI), pp. 1-6, 2026.
 
 ```bibtex
-@article{grande2026role,
+@inproceedings{grande2026role,
   title = {On the Role of {MRI} Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation},
-  author = {Henrique Zan Grande and João G. Pitol and Lucas B. Schuck and Rafael V. Serenato and Rayson Laroca and Andre Gustavo Hochuli},
+  author = {Henrique Zan Grande and Jo\~{a}o G. Pitol and Lucas B. Schuck and Rafael V. Serenato and Rayson Laroca and Andre Gustavo Hochuli},
   year = {2026},
-  journal = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
+  booktitle = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
   volume = {},
   number = {},
   pages = {1-6},
-  doi = {},
+  doi = {10.1109/SIBGRAPI72550.2026.11799158},
   issn = {},
 }
 ```
