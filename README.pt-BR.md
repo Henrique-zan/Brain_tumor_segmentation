@@ -186,7 +186,7 @@ FT_PCTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]      # 10 frações de dados
 - **Avaliação completa** do teste por fração com cálculo das métricas relevantes (Dice, IoU).
 
 ---
-## 4.5) Variáveis-chave (paths e sequência)
+### 4.5) Variáveis-chave (paths e sequência)
 Nos notebooks, as variáveis mudam conforme o experimento. As variáveis padrão são:
 - **`VAR_CENARIO`**: `BASELINE_2020`, `BASELINE_2024`, `CROSS_2024_2020`, `CROSS_2020_2024`, `MIXDATASET_FULL`, `MIXDATASET_2020`, `MIXDATASET_2024` 
 - **`SEQ`**: `"t1n"-"t1" | "t1c"-"t1ce" | "t2w"-"t2" | "t2f"-"flair"`  
