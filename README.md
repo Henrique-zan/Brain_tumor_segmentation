@@ -191,7 +191,7 @@ FT_PCTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]      # 10 data fractions (10
 
 ---
 
-## 4.5) Key Variables (Paths and Sequence)
+### 4.5) Key Variables (Paths and Sequence)
 
 - **`VAR_CENARIO`**: `BASELINE_2020`, `BASELINE_2024`, `CROSS_2024_2020`, `CROSS_2020_2024`, `MIXDATASET_FULL`, `MIXDATASET_2020`, `MIXDATASET_2024`  
 - **`SEQ`**: `"t1n"-"t1" | "t1c"-"t1ce" | "t2w"-"t2" | "t2f"-"flair"`  
