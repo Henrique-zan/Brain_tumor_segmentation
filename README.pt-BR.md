@@ -4,9 +4,11 @@
 
 ---
 
-Este repositório contém as informações sobre os datasets e os experimentos associados ao nosso artigo do SIBGRAPI 2026:
+Este repositório contém as informações sobre os datasets e os experimentos associados ao nosso artigo do [SIBGRAPI 2026](https://sibgrapi.sbc.org.br/2026/):
 
 - **On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation**
+
+Artigo disponível no [IEEE Xplore](https://ieeexplore.ieee.org/document/11799158) e no [arXiv](https://arxiv.org/abs/2608.29944)
 
 
 ## 1) Visão geral do trabalho
@@ -238,17 +240,17 @@ Se você utilizar nosso código ou considerar nosso trabalho útil em sua pesqui
 H. Z. Grande, J. G. Pitol, L. B. Schuck, R. V. Serenato, R. Laroca, A. G. Hochuli, "On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation," in Conference on Graphics, Patterns and Images (SIBGRAPI), pp. 1-6, 2026.
 
 ```bibtex
-@article{grande2026role,
-  title = {On the Role of {MRI} Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation},
-  author = {Henrique Zan Grande and João G. Pitol and Lucas B. Schuck and Rafael V. Serenato and Rayson Laroca and Andre Gustavo Hochuli},
-  year = {2026},
-  journal = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
-  volume = {},
-  number = {},
-  pages = {1-6},
-  doi = {},
-  issn = {},
-}
+  @inproceedings{grande2026role,
+    title = {On the Role of {MRI} Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation},
+    author = {Henrique Zan Grande and Jo\~{a}o G. Pitol and Lucas B. Schuck and Rafael V. Serenato and Rayson Laroca and Andre Gustavo Hochuli},
+    year = {2026},
+    booktitle = {Conference on Graphics, Patterns and Images (SIBGRAPI)},
+    volume = {},
+    number = {},
+    pages = {1-6},
+    doi = {10.1109/SIBGRAPI72550.2026.11799158},
+    issn = {},
+  }
 ```
 ---
 ## 11) Contato
