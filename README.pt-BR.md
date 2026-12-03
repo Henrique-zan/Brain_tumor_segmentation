@@ -36,11 +36,13 @@ https://www.synapse.org/Synapse:syn53708249/wiki/626323
 
 > **Observação:** Baixe os dados brutos, mantenha a organização por paciente/sequência/máscara, e a nomenclatura original para reprodutibilidade.
 
-> **Equivalência dos nomes das sequências:** Entre as bases existem divergências entre os nomes das sequencias, para isso criamos um mapa de equivalência para melhor compreensão:
+> **Equivalência dos nomes das sequências:** Entre as bases existem divergências entre os nomes das sequências, para isso criamos um mapa de equivalência para melhor compreensão:
 ```python
 SEQ_KEYS_2024 = ["t1n","t1c","t2w","t2f","seg"]
 SEQ_KEYS_2020 = ["t1","t1ce","t2","flair","seg"]
 ```
+---
+
 ## 3) Estrutura do projeto
 
 ```
@@ -49,7 +51,7 @@ SEQ_KEYS_2020 = ["t1","t1ce","t2","flair","seg"]
 ├─ Artigo.pdf
 ├─ Poster.pdf
 ├─ README.md                                # Inglês
-├─ README.pt-BR.md                          # Portugues
+├─ README.pt-BR.md                          # Português
 ├─ environment_conda.yaml
 ├─ resultados.xlsx
 ├─ splits.pdf
@@ -68,13 +70,13 @@ SEQ_KEYS_2020 = ["t1","t1ce","t2","flair","seg"]
 
 ```
 **Resumo do notebook de separação / visualização e dos 30 notebooks de experimentos:**
-- **Separação / viz** — 1 notebook (Separa todas as sequencias e todos os experimentos).  
+- **Separação / viz** — 1 notebook (Separa todas as sequências e todos os experimentos).  
 - **Baseline** — 8 notebooks (4 seq. Treino e teste no 2020; 4 seq. Treino e teste no 2024).  
 - **Crossdataset** — 8 notebooks (4 seq. Treino no 2020 e teste no 2024; 4 seq. Treino no 2024 e teste no 2020).  
-- **Mixdataset** — 12 notebooks  (4 seq. Treino misto no 2020 + 2024 e testes no 2020 + 2024 (Full) e separados no 2020 e 2024.  
+- **Mixdataset** — 12 notebooks  (4 seq. Treino misto no 2020 + 2024 e testes no 2020 + 2024 (Full) e separados no 2020 e 2024).  
 - **Fine-tuning** — 2 notebooks (apenas T2f/FLAIR: 2020→2024 e 2024→2020, cada um ajustado em 10 frações de dados).
 
-Todos os experimentos tem nomes autoexplicativos indicando cenário e sequência com a estrutura: cenário - dataset - sequencia.  
+Todos os experimentos têm nomes autoexplicativos indicando cenário e sequência com a estrutura: cenário - dataset - sequência.  
 Os pesos treinados ficam em `experimentos/modelos_treinados/`.
 
 ---
@@ -99,10 +101,12 @@ VAR_CENARIO = r"D:\all_slices_dataset\split_a_ser_utilizado"
 **Etapas:**
 - **Carregamento** das bases BraTS 2020/2024.  
 - **Visualização** de imagens (amostras por sequência) e verificação de shapes.  
-- **Separação em splits** (70-15-15) por pacientes, gravando em pastas separadas por split e sequencia.  
+- **Separação em splits** (70-15-15) por pacientes, gravando em pastas separadas por split e sequência.  
 - **Criação de metadata** (CSV) por split e cenário.  
 - **Contagem de imagens** por split e por cenário de testes.  
 - **Verificação de duplicatas** de pacientes dentro de outro Split evitando testar com imagens utilizadas no treino.
+
+---
 
 ### 4.2) Notebooks de **treino**  
 **Cenários:** Baseline (2020, 2024) e Mixdataset_full  
@@ -126,7 +130,9 @@ MASK = "mascara"
 - **Teste unitário** + plot de um exemplo.  
 - **Exemplos visuais**: 2 melhores, 4 aleatórios, 2 piores.  
 - **Análise por quartil** do tamanho do tumor (métricas por quartil).  
-- **Avaliação completa** do teste cáuculo das métricas relevantes.
+- **Avaliação completa** do teste com cálculo das métricas relevantes.
+
+---
 
 ### 4.3) Notebooks de **inferência**  
 **Cenários:** Crossdataset (2020→2024; 2024→2020) e Mixdataset (testes 2020 e 2024)  
@@ -140,7 +146,7 @@ MASK = "mascara"
 **Etapas:**
 - **Carregamento** do split das imagens (apenas teste)
 - **CUDA**: conexão/verificação de GPU.  
-- **Resumo** do split de teste e shapes (imagens e máscaras.  
+- **Resumo** do split de teste e shapes (imagens e máscaras).  
 - **Plots** de imagem + máscara + overlay.    
 - **Checagem de paths** carregados.  
 - **Modelo**: definição da **Res-UNet**. 
@@ -149,9 +155,10 @@ MASK = "mascara"
 - **Teste unitário** + plot de um exemplo.  
 - **Exemplos visuais** (2 melhores, 4 aleatórios, 2 piores).  
 - **Análise por quartil** do tamanho do tumor (métricas por quartil).  
-- **Avaliação completa** do teste cáuculo das métricas relevantes.
+- **Avaliação completa** do teste com cálculo das métricas relevantes.
 
 ---
+
 ### 4.4) Notebooks de **fine-tuning**
 **Cenário:** Adaptação de domínio para a sequência **T2f/FLAIR**, nos dois sentidos (2020→2024 e 2024→2020).
 
@@ -180,9 +187,9 @@ FT_PCTS = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]      # 10 frações de dados
 
 ---
 ## 4.5) Variáveis-chave (paths e sequência)
-Nos notebooks, as variaveis mudam conforme o experimento. As variáveis padrão são:
+Nos notebooks, as variáveis mudam conforme o experimento. As variáveis padrão são:
 - **`VAR_CENARIO`**: `BASELINE_2020`, `BASELINE_2024`, `CROSS_2024_2020`, `CROSS_2020_2024`, `MIXDATASET_FULL`, `MIXDATASET_2020`, `MIXDATASET_2024` 
-- **`SEQ`**: `"t1n"-"t1" | "t1c"-"t1ce" | "t2w"-"t2" | "t2f-"flair"`  
+- **`SEQ`**: `"t1n"-"t1" | "t1c"-"t1ce" | "t2w"-"t2" | "t2f"-"flair"`  
 - **`MASK`**: `"seg"`  (nome padrão para todos)
 
 ---
@@ -228,8 +235,8 @@ O arquivo `Poster.pdf` apresenta os principais pontos do projeto de maneira resu
 -  Baixar as bases BraTS 2020/2024.  
 -  Ajustar variáveis de Path nos notebooks.  
 -  Executar `Dataset_viz_allslices_dataset_creation.ipynb` para criar splits/metadata.  
--  Rodar os notebooks de treino para gerar os pesos e ja testar os cenarios respectivos.  
--  Rodar os notebooks de inferencia que usam os pesos dos notebooks de treino para testar os cenarios.
+-  Rodar os notebooks de treino para gerar os pesos e já testar os cenários respectivos.  
+-  Rodar os notebooks de inferência que usam os pesos dos notebooks de treino para testar os cenários.
 -  Rodar os notebooks de fine-tuning (T2f/FLAIR) para adaptar o modelo cross-dataset em frações do dataset alvo.
 
 ---
@@ -237,7 +244,7 @@ O arquivo `Poster.pdf` apresenta os principais pontos do projeto de maneira resu
 
 Se você utilizar nosso código ou considerar nosso trabalho útil em sua pesquisa, por favor cite nosso artigo:
 
-H. Z. Grande, J. G. Pitol, L. B. Schuck, R. V. Serenato, R. Laroca, A. G. Hochuli, "On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation," in Conference on Graphics, Patterns and Images (SIBGRAPI), pp. 1-6, 2026.
+- H. Z. Grande, J. G. Pitol, L. B. Schuck, R. V. Serenato, R. Laroca, A. G. Hochuli, "On the Role of MRI Sequences in Cross-Dataset Generalization for Brain Tumor Segmentation," in Conference on Graphics, Patterns and Images (SIBGRAPI), pp. 1-6, 2026.
 
 ```bibtex
   @inproceedings{grande2026role,
